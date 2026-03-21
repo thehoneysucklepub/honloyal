@@ -27,7 +27,7 @@ gem "phonelib"
 gem "kaminari"
 
 # Background jobs
-gem "sidekiq", "~> 7.0"
+gem "sidekiq", "~> 8.1"
 
 # Environment variables
 gem "dotenv-rails", groups: [:development, :test]
