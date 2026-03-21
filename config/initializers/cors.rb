@@ -8,9 +8,7 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
             "https://loyalty.honeysucklepub.com",
             "https://www.loyalty.honeysucklepub.com",
             "https://accounts.honeysucklepub.com",
-            "https://www.accounts.honeysucklepub.com",
-            ENV.fetch("FRONTEND_URL", ""),
-            ENV.fetch("ANGULAR_URL", "")
+            "https://www.accounts.honeysucklepub.com"
 
     resource "*",
       headers: :any,
