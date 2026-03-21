@@ -9,7 +9,7 @@ gem "puma", "~> 6.4"
 gem "bootsnap", require: false
 
 # Auth & Security
-gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.22"
 gem "jwt", "~> 2.8"
 gem "rack-cors"
 gem "rack-attack"
