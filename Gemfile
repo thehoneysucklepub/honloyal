@@ -5,7 +5,7 @@ ruby "3.2.10"
 
 gem "rails", "~> 7.2.3"
 gem "pg"
-gem "puma", "~> 6.4"
+gem "puma", "~> 7.2"
 gem "bootsnap", require: false
 
 # Auth & Security
