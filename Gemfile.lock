@@ -168,8 +168,6 @@ GEM
     msgpack (1.8.0)
     multi_xml (0.8.1)
       bigdecimal (>= 3.1, < 5)
-    mysql2 (0.5.7)
-      bigdecimal
     net-imap (0.6.3)
       date
       net-protocol
@@ -188,6 +186,8 @@ GEM
     parser (3.3.10.2)
       ast (~> 2.4.1)
       racc
+    pg (1.6.3-x64-mingw-ucrt)
+    pg (1.6.3-x86_64-linux)
     phonelib (0.10.17)
     pp (0.6.3)
       prettyprint
@@ -335,7 +335,7 @@ DEPENDENCIES
   httparty
   jwt (~> 2.8)
   kaminari
-  mysql2 (~> 0.5)
+  pg
   phonelib
   puma (~> 6.4)
   rack-attack

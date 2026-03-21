@@ -1,2 +1,4 @@
 ---
 BUNDLE_BUILD__MYSQL2: "--with-mysql-dir=C:/Ruby32-x64/msys64/ucrt64"
+BUNDLE_FROZEN: "false"
+BUNDLE_CACHE_ALL: "false"
