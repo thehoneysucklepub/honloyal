@@ -296,3 +296,35 @@ Completed 200 OK in 1747ms (Views: 0.4ms | ActiveRecord: 84.3ms (13 queries, 2 c
 [dotenv] Loaded [33m.env[0m
 [dotenv] Set [36mANGULAR_URL[0m, [36mDB_HOST[0m, [36mDB_PASSWORD[0m, [36mDB_USERNAME[0m, [36mFRONTEND_URL[0m, [36mJWT_EXPIRY_HOURS[0m, [36mJWT_REFRESH_EXPIRY_DAYS[0m, [36mJWT_SECRET_KEY[0m, [36mOTP_SECRET_SALT[0m, [36mPAYSTACK_PUBLIC_KEY[0m, [36mPAYSTACK_SECRET_KEY[0m
 [dotenv] Loaded [33m.env[0m
+Started GET "/api/v1/admin/dashboard" for ::1 at 2026-03-18 14:03:16 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (6.9ms)[0m  [1m[34mSELECT `schema_migrations`.`version` FROM `schema_migrations` ORDER BY `schema_migrations`.`version` ASC[0m
+Processing by Api::V1::AdminController#dashboard as */*
+  [1m[36mUser Load (2.6ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`id` = 1 LIMIT 1[0m
+  ↳ app/controllers/application_controller.rb:14:in `authenticate_user!'
+  [1m[36mCACHE User Load (0.1ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`id` = 1 LIMIT 1[0m
+  ↳ app/controllers/application_controller.rb:14:in `authenticate_user!'
+  [1m[36mUser Count (2.3ms)[0m  [1m[34mSELECT COUNT(*) FROM `users` WHERE `users`.`role` = 0[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:14:in `dashboard'
+  [1m[36mMembership Count (4.6ms)[0m  [1m[34mSELECT COUNT(*) FROM `memberships` WHERE `memberships`.`tier` = 1 AND `memberships`.`status` = 1[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:15:in `dashboard'
+  [1m[36mMembership Count (0.9ms)[0m  [1m[34mSELECT COUNT(*) FROM `memberships` WHERE `memberships`.`founding_member` = TRUE[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:16:in `dashboard'
+  [1m[36mCACHE Membership Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM `memberships` WHERE `memberships`.`tier` = 1 AND `memberships`.`status` = 1[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:17:in `dashboard'
+  [1m[36mPoint Sum (3.8ms)[0m  [1m[34mSELECT SUM(`points`.`points`) FROM `points` WHERE `points`.`transaction_type` = 0[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:18:in `dashboard'
+  [1m[36mRedemption Count (2.9ms)[0m  [1m[34mSELECT COUNT(*) FROM `redemptions` WHERE `redemptions`.`status` = 1[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:19:in `dashboard'
+  [1m[36mPayment Sum (1.0ms)[0m  [1m[34mSELECT SUM(`payments`.`amount`) FROM `payments` WHERE `payments`.`status` = 1 AND `payments`.`created_at` BETWEEN '2026-03-01' AND '2026-03-31'[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:20:in `dashboard'
+  [1m[36mPayment Sum (0.8ms)[0m  [1m[34mSELECT SUM(`payments`.`amount`) FROM `payments` WHERE `payments`.`status` = 1[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:21:in `dashboard'
+  [1m[36mUser Count (0.8ms)[0m  [1m[34mSELECT COUNT(*) FROM `users` WHERE `users`.`role` = 0 AND `users`.`created_at` BETWEEN '2026-03-18 00:00:00' AND '2026-03-18 23:59:59.999999'[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:22:in `dashboard'
+  [1m[36mUser Count (1.1ms)[0m  [1m[34mSELECT COUNT(*) FROM `users` WHERE `users`.`role` = 0 AND `users`.`created_at` BETWEEN '2026-03-01' AND '2026-03-31'[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:23:in `dashboard'
+  [1m[36mBranch Count (2.3ms)[0m  [1m[34mSELECT COUNT(*) FROM `branches` WHERE `branches`.`is_active` = TRUE[0m
+  ↳ app/controllers/api/v1/admin_controller.rb:24:in `dashboard'
+Completed 200 OK in 1618ms (Views: 1.0ms | ActiveRecord: 138.9ms (13 queries, 2 cached) | GC: 0.5ms)
+
+
