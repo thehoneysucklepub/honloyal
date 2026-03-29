@@ -10,7 +10,7 @@ gem "bootsnap", require: false
 
 # Auth & Security
 gem "bcrypt", "~> 3.1.7"
-gem "jwt", "~> 2.8"
+gem "jwt", "~> 3.1"
 gem "rack-cors"
 gem "rack-attack"
 
